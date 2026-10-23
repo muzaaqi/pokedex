@@ -105,6 +105,11 @@ Run test suite:
 flutter test
 ```
 
+## Credits and Acknowledgements
+
+- Data and media assets are provided by [PokéAPI](https://pokeapi.co/).
+- Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc., and Game Freak.
+
 ## License
 
 This project is licensed under the MIT License.
