@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:poke_lib/features/poke_detail/repositories/models/poke_detail.dart';
 
 class PokeStatsTab extends StatelessWidget {
-  const PokeStatsTab({super.key, required this.detail});
+  const PokeStatsTab({super.key, required this.detail, this.controller});
   final PokeDetail detail;
+  final ScrollController? controller;
 
   static const _labels = {
     'hp': 'HP',
@@ -19,6 +20,7 @@ class PokeStatsTab extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     return ListView(
+      controller: controller,
       padding: const EdgeInsets.all(24),
       children: [
         for (final s in detail.stats)

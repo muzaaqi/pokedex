@@ -50,114 +50,125 @@ class PokeDetailScreen extends ConsumerWidget {
           actions: [
             Padding(
               padding: const EdgeInsets.only(right: 12),
-              child: PokeFavoriteButton(
-                id: id,
-                size: 34,
-              ),
+              child: PokeFavoriteButton(id: id, size: 34),
             ),
           ],
         ),
-        body: Column(
+        body: Stack(
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: Column(
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          title,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                title,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 32,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              SizedBox(
+                                height: 26,
+                                child: data == null
+                                    ? null
+                                    : Wrap(
+                                        spacing: 6,
+                                        children: [
+                                          for (final t in data.types)
+                                            PokeTypeBadge(type: t),
+                                        ],
+                                      ),
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        SizedBox(
-                          height: 26,
-                          child: data == null
-                              ? null
-                              : Wrap(
-                                  spacing: 6,
-                                  children: [
-                                    for (final t in data.types)
-                                      PokeTypeBadge(type: t),
-                                  ],
-                                ),
+                        Text(
+                          '#${id.toString().padLeft(3, '0')}',
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),
                   ),
-                  Text(
-                    '#${id.toString().padLeft(3, '0')}',
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Hero(
+                      tag: 'poke-$id',
+                      child: CachedNetworkImage(
+                        imageUrl: ApiEndpoints.artwork(id),
+                        height: 190,
+                        fit: BoxFit.contain,
+                        errorWidget: (_, _, _) => const Icon(
+                          Icons.broken_image,
+                          size: 80,
+                          color: Colors.white54,
+                        ),
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Hero(
-                tag: 'poke-$id',
-                child: CachedNetworkImage(
-                  imageUrl: ApiEndpoints.artwork(id),
-                  height: 200,
-                  fit: BoxFit.contain,
-                  errorWidget: (_, _, _) => const Icon(
-                    Icons.broken_image,
-                    size: 80,
-                    color: Colors.white54,
+            DraggableScrollableSheet(
+              initialChildSize: 0.58,
+              minChildSize: 0.48,
+              maxChildSize: 0.92,
+              snap: true,
+              snapSizes: const [0.58, 0.92],
+              builder: (context, scrollController) {
+                return Material(
+                  color: theme.colorScheme.surface,
+                  elevation: 8,
+                  shadowColor: Colors.black38,
+                  clipBehavior: Clip.antiAlias,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                   ),
-                ),
-              ),
-            ),
-            Expanded(
-              child: Material(
-                color: theme.colorScheme.surface,
-                clipBehavior: Clip.antiAlias,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-                ),
-                child: detail.when(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (e, _) => PokeErrorView(
-                    message: friendlyError(e),
-                    onRetry: () => ref.invalidate(pokeDetailProvider(id)),
-                  ),
-                  data: (d) => DefaultTabController(
-                    length: 3,
-                    child: Column(
+                  child: detail.when(
+                    loading: () => ListView(
+                      controller: scrollController,
+                      children: const [
+                        _DragHandle(),
+                        SizedBox(height: 80),
+                        Center(child: CircularProgressIndicator()),
+                      ],
+                    ),
+                    error: (e, _) => ListView(
+                      controller: scrollController,
                       children: [
-                        const TabBar(
-                          tabs: [
-                            Tab(text: 'About'),
-                            Tab(text: 'Stats'),
-                            Tab(text: 'Evolution'),
-                          ],
-                        ),
-                        Expanded(
-                          child: TabBarView(
-                            children: [
-                              _AboutTab(detail: d),
-                              PokeStatsTab(detail: d),
-                              PokeEvolutionTab(id: id),
-                            ],
-                          ),
+                        const _DragHandle(),
+                        const SizedBox(height: 60),
+                        PokeErrorView(
+                          message: friendlyError(e),
+                          onRetry: () => ref.invalidate(pokeDetailProvider(id)),
                         ),
                       ],
                     ),
+                    data: (d) => _DetailDrawer(
+                      detail: d,
+                      id: id,
+                      scrollController: scrollController,
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
             ),
           ],
         ),
@@ -166,13 +177,112 @@ class PokeDetailScreen extends ConsumerWidget {
   }
 }
 
-class _AboutTab extends StatelessWidget {
-  const _AboutTab({required this.detail});
+class _DetailDrawer extends StatefulWidget {
+  const _DetailDrawer({
+    required this.detail,
+    required this.id,
+    required this.scrollController,
+  });
+
   final PokeDetail detail;
+  final int id;
+  final ScrollController scrollController;
+
+  @override
+  State<_DetailDrawer> createState() => _DetailDrawerState();
+}
+
+class _DetailDrawerState extends State<_DetailDrawer>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(() {
+      if (!_tabController.indexIsChanging) {
+        setState(() {});
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        const _DragHandle(),
+        TabBar(
+          controller: _tabController,
+          onTap: (_) => setState(() {}),
+          tabs: const [
+            Tab(text: 'About'),
+            Tab(text: 'Stats'),
+            Tab(text: 'Evolution'),
+          ],
+        ),
+        Expanded(
+          child: Builder(
+            builder: (context) {
+              switch (_tabController.index) {
+                case 1:
+                  return PokeStatsTab(
+                    detail: widget.detail,
+                    controller: widget.scrollController,
+                  );
+                case 2:
+                  return PokeEvolutionTab(
+                    id: widget.id,
+                    controller: widget.scrollController,
+                  );
+                default:
+                  return _AboutTab(
+                    detail: widget.detail,
+                    controller: widget.scrollController,
+                  );
+              }
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DragHandle extends StatelessWidget {
+  const _DragHandle();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Container(
+        margin: const EdgeInsets.only(top: 12, bottom: 8),
+        width: 44,
+        height: 5,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.outlineVariant,
+          borderRadius: BorderRadius.circular(2.5),
+        ),
+      ),
+    );
+  }
+}
+
+class _AboutTab extends StatelessWidget {
+  const _AboutTab({required this.detail, this.controller});
+  final PokeDetail detail;
+  final ScrollController? controller;
 
   @override
   Widget build(BuildContext context) {
     return ListView(
+      controller: controller,
       padding: const EdgeInsets.all(24),
       children: [
         if (detail.description != null) ...[

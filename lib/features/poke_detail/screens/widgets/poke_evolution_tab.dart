@@ -11,8 +11,9 @@ import 'package:poke_lib/features/poke_detail/repositories/models/poke_detail.da
 import '../providers/poke_detail_provider.dart';
 
 class PokeEvolutionTab extends ConsumerWidget {
-  const PokeEvolutionTab({super.key, required this.id});
+  const PokeEvolutionTab({super.key, required this.id, this.controller});
   final int id;
+  final ScrollController? controller;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,6 +27,7 @@ class PokeEvolutionTab extends ConsumerWidget {
               return const Center(child: Text('Pokémon ini tidak berevolusi'));
             }
             return ListView(
+              controller: controller,
               padding: const EdgeInsets.all(24),
               children: [
                 for (var i = 0; i < stages.length; i++) ...[
