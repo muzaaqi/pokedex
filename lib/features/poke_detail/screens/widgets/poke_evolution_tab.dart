@@ -24,7 +24,7 @@ class PokeEvolutionTab extends ConsumerWidget {
           error: (error, _) => Center(child: Text(friendlyError(error))),
           data: (stages) {
             if (stages.length == 1 && stages.first.length == 1) {
-              return const Center(child: Text('Pokémon ini tidak berevolusi'));
+              return const Center(child: Text('This Pokémon does not evolve'));
             }
             return ListView(
               controller: controller,

@@ -12,28 +12,28 @@ void main() {
     createPokemon(122, 'mr-mime'),
   ];
 
-  test('cari berdasarkan nama sebagian', () {
+  test('searches by partial name', () {
     expect(
       filterPokemon(items, query: 'pika').map((item) => item.id),
       [25],
     );
   });
 
-  test('tanda hubung diabaikan', () {
+  test('ignores hyphens in search query', () {
     expect(
       filterPokemon(items, query: 'mr mime').map((item) => item.id),
       [122],
     );
   });
 
-  test('cari berdasarkan nomor persis', () {
+  test('searches by exact number', () {
     expect(
       filterPokemon(items, query: '25').map((item) => item.id),
       [25],
     );
   });
 
-  test('filter tipe dan favorit digabung', () {
+  test('combines type and favorite filters', () {
     final filtered = filterPokemon(
       items,
       typeIds: {1, 25},
@@ -42,7 +42,7 @@ void main() {
     expect(filtered.map((item) => item.id), [25]);
   });
 
-  test('sort nomor dan nama', () {
+  test('sorts by number and name', () {
     expect(
       sortPokemon(items, PokeSort.number).map((item) => item.id),
       [1, 25, 122],

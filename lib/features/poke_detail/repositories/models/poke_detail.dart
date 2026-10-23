@@ -82,8 +82,8 @@ class PokeDetail {
   }
 }
 
-/// Mengubah pohon evolusi menjadi daftar tahap.
-/// Contoh Eevee: [[eevee], [vaporeon, jolteon, ...]]
+/// Converts the evolution chain tree into sequential stages.
+/// Example for Eevee: [[eevee], [vaporeon, jolteon, ...]]
 List<List<PokeEvoMember>> parseEvolutionChain(Map<String, dynamic> json) {
   final stages = <List<PokeEvoMember>>[];
   var level = <Map<String, dynamic>>[json['chain'] as Map<String, dynamic>];

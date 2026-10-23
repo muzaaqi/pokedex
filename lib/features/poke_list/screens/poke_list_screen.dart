@@ -68,16 +68,16 @@ class _PokeListScreenState extends ConsumerState<PokeListScreen> {
         actions: [
           PopupMenuButton<PokeSort>(
             icon: const Icon(Icons.sort),
-            tooltip: 'Urutkan',
+            tooltip: 'Sort',
             initialValue: _sort,
             onSelected: (selectedSort) {
               setState(() => _sort = selectedSort);
               _jumpTop();
             },
             itemBuilder: (_) => const [
-              PopupMenuItem(value: PokeSort.number, child: Text('Nomor')),
-              PopupMenuItem(value: PokeSort.nameAsc, child: Text('Nama A–Z')),
-              PopupMenuItem(value: PokeSort.nameDesc, child: Text('Nama Z–A')),
+              PopupMenuItem(value: PokeSort.number, child: Text('Number')),
+              PopupMenuItem(value: PokeSort.nameAsc, child: Text('Name A–Z')),
+              PopupMenuItem(value: PokeSort.nameDesc, child: Text('Name Z–A')),
             ],
           ),
         ],
@@ -112,8 +112,8 @@ class _PokeListScreenState extends ConsumerState<PokeListScreen> {
             content = Center(
               child: Text(
                 _favOnly && favorites.isEmpty
-                    ? 'Belum ada favorit'
-                    : 'Tidak ada Pokémon yang cocok',
+                    ? 'No favorites yet'
+                    : 'No matching Pokémon found',
               ),
             );
           } else {
@@ -124,7 +124,7 @@ class _PokeListScreenState extends ConsumerState<PokeListScreen> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
-                // padding bawah besar agar kartu terakhir tidak tertutup search bar
+                // Large bottom padding so the last card is not obscured by the search bar
                 padding: const EdgeInsets.fromLTRB(12, 4, 12, 96),
                 itemCount: shown.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 12),
@@ -178,7 +178,7 @@ class _PokeListScreenState extends ConsumerState<PokeListScreen> {
                         minimum: const EdgeInsets.fromLTRB(12, 0, 12, 12),
                         child: SearchBar(
                           controller: _search,
-                          hintText: 'Cari nama atau nomor...',
+                          hintText: 'Search by name or number...',
                           elevation: const WidgetStatePropertyAll(6),
                           shape: WidgetStatePropertyAll(
                             RoundedRectangleBorder(

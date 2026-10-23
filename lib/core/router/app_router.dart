@@ -15,7 +15,7 @@ final appRouter = GoRouter(
       builder: (context, state) {
         final id = int.tryParse(state.pathParameters['id'] ?? '');
         if (id == null) {
-          return const Scaffold(body: Center(child: Text('ID tidak valid')));
+          return const Scaffold(body: Center(child: Text('Invalid ID')));
         }
         final preview = state.extra as PokePreview?;
         return PokeDetailScreen(

@@ -47,7 +47,7 @@ class PokeFilterBar extends StatelessWidget {
           children: [
             FilterChip(
               avatar: const Icon(Icons.favorite, size: 16),
-              label: const Text('Favorit'),
+              label: const Text('Favorites'),
               selected: favoritesOnly,
               onSelected: onFavoritesChanged,
             ),

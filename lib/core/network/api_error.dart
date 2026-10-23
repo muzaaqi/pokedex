@@ -6,19 +6,19 @@ String friendlyError(Object error) {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
-        return 'Koneksi terlalu lambat. Coba lagi.';
+        return 'Connection timed out. Please try again.';
       case DioExceptionType.connectionError:
-        return 'Tidak ada koneksi internet.';
+        return 'No internet connection.';
       case DioExceptionType.badResponse:
         final code = error.response?.statusCode;
-        if (code == 404) return 'Data tidak ditemukan.';
-        if (code == 429) return 'Terlalu banyak permintaan. Tunggu sebentar.';
-        return 'Server bermasalah (kode $code).';
+        if (code == 404) return 'Data not found.';
+        if (code == 429) return 'Too many requests. Please wait a moment.';
+        return 'Server error (status $code).';
       case DioExceptionType.cancel:
-        return 'Permintaan dibatalkan.';
+        return 'Request cancelled.';
       default:
-        return 'Terjadi kesalahan jaringan.';
+        return 'A network error occurred.';
     }
   }
-  return 'Terjadi kesalahan tak terduga.';
+  return 'An unexpected error occurred.';
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:poke_lib/core/providers/favorites_provider.dart';
 
-/// Tombol favorit berbentuk lingkaran dengan latar belakang solid.
+/// Circular favorite button with a solid background.
 class PokeFavoriteButton extends ConsumerWidget {
   const PokeFavoriteButton({
     super.key,
@@ -38,7 +38,7 @@ class PokeFavoriteButton extends ConsumerWidget {
       shadowColor: Colors.black12,
       clipBehavior: Clip.antiAlias,
       child: Tooltip(
-        message: isFav ? 'Hapus dari favorit' : 'Tambah ke favorit',
+        message: isFav ? 'Remove from favorites' : 'Add to favorites',
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: () => ref.read(favoritesProvider.notifier).toggle(id),

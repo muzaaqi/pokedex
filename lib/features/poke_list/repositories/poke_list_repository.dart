@@ -17,7 +17,7 @@ class PokeListRepository {
   static const _cacheTimeKey = 'poke_list_cache_time_v1';
   static const _maxAge = Duration(days: 7);
 
-  /// Semua nama Pokémon. Hasilnya di-cache supaya tidak diunduh tiap buka app.
+  /// All Pokémon names. Cached locally to avoid refetching on every app launch.
   Future<List<PokeItem>> fetchList({int limit = 2000}) async {
     final prefs = await SharedPreferences.getInstance();
     final cached = prefs.getString(_cacheKey);
@@ -29,7 +29,7 @@ class PokeListRepository {
         try {
           return _parse(jsonDecode(cached) as List);
         } catch (_) {
-          // cache rusak, lanjut ambil dari jaringan
+          // Cache corrupted, fallback to network fetch
         }
       }
     }
@@ -50,8 +50,8 @@ class PokeListRepository {
     await prefs.remove(_cacheTimeKey);
   }
 
-  /// ID Pokémon dengan tipe tertentu. Tipe tidak ada di endpoint list,
-  /// jadi filter tipe memakai endpoint /type/{name}.
+  /// Pokémon IDs with a given type. Types are not present in the list endpoint,
+  /// so type filtering uses the /type/{name} endpoint.
   Future<Set<int>> fetchTypeMembers(String type) async {
     final response = await _dio.get('${ApiEndpoints.type}/$type');
     return (response.data['pokemon'] as List)
@@ -60,8 +60,8 @@ class PokeListRepository {
         .toSet();
   }
 
-  // ID di atas 10000 adalah bentuk alternatif (mega, regional, dll.)
-  // yang tidak punya species sendiri, jadi dibuang.
+  // IDs above 10000 are alternate forms (mega, regional, etc.)
+  // without their own species entries, so they are filtered out.
   List<PokeItem> _parse(List results) => results
       .map((rawItem) => PokeItem.fromJson(rawItem as Map<String, dynamic>))
       .where((pokemon) => pokemon.id < 10000)

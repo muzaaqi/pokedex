@@ -20,7 +20,7 @@ class PokeDetailRepository {
     );
   }
 
-  /// URL absolut mengabaikan baseUrl Dio, jadi aman dipakai langsung.
+  /// Absolute URL bypasses Dio baseUrl, safe to call directly.
   Future<List<List<PokeEvoMember>>> fetchEvolution(String chainUrl) async {
     final res = await _dio.get(chainUrl);
     return parseEvolutionChain(res.data as Map<String, dynamic>);

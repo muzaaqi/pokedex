@@ -48,7 +48,7 @@ void main() {
     ],
   };
 
-  test('PokeDetail.fromJson membaca semua field', () {
+  test('PokeDetail.fromJson parses all fields correctly', () {
     final detail = PokeDetail.fromJson(pokemon, species);
     expect(detail.id, 1);
     expect(detail.types, ['grass', 'poison']);
@@ -61,7 +61,7 @@ void main() {
     expect(detail.evolutionChainUrl, endsWith('/evolution-chain/1/'));
   });
 
-  test('parseEvolutionChain membuat tahap bercabang', () {
+  test('parseEvolutionChain handles branching stages', () {
     final chain = <String, dynamic>{
       'chain': {
         'species': {

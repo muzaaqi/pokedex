@@ -18,8 +18,8 @@ class PokeDetailScreen extends ConsumerWidget {
   const PokeDetailScreen({super.key, required this.id, this.name, this.color});
 
   final int id;
-  final String? name; // dari kartu; null kalau dibuka lewat deep link
-  final Color? color; // warna awal sebelum data detail datang
+  final String? name; // From preview card; null when opened via deep link
+  final Color? color; // Initial color before detail data arrives
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

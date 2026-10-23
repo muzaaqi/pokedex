@@ -21,7 +21,7 @@ class PokeErrorView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 12),
-            FilledButton(onPressed: onRetry, child: const Text('Coba lagi')),
+            FilledButton(onPressed: onRetry, child: const Text('Try again')),
           ],
         ),
       ),

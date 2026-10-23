@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  /// Dipakai bersama oleh kartu dan search bar.
+  /// Shared corner radius for cards and search bar.
   static const radius = 12.0;
 
   static ThemeData _base(Brightness brightness) => ThemeData(
