@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:poke_lib/core/network/api_endpoints.dart';
 import 'package:poke_lib/core/network/api_error.dart';
-import 'package:poke_lib/core/providers/favorites_provider.dart';
 import 'package:poke_lib/core/theme/poke_colors.dart';
 import 'package:poke_lib/core/utils/string_ext.dart';
 import 'package:poke_lib/core/widgets/poke_error_view.dart';
+import 'package:poke_lib/core/widgets/poke_favorite_button.dart';
 import 'package:poke_lib/core/widgets/poke_type_badge.dart';
 import 'package:poke_lib/features/poke_detail/repositories/models/poke_detail.dart';
 
@@ -25,7 +25,6 @@ class PokeDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final detail = ref.watch(pokeDetailProvider(id));
     final data = detail.asData?.value;
-    final isFav = ref.watch(favoritesProvider.select((s) => s.contains(id)));
 
     final themeColor = data != null
         ? PokeColors.of(data.colorName)
@@ -49,9 +48,12 @@ class PokeDetailScreen extends ConsumerWidget {
           elevation: 0,
           scrolledUnderElevation: 0,
           actions: [
-            IconButton(
-              icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
-              onPressed: () => ref.read(favoritesProvider.notifier).toggle(id),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: PokeFavoriteButton(
+                id: id,
+                size: 40,
+              ),
             ),
           ],
         ),

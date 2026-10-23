@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:poke_lib/core/network/api_error.dart';
-import 'package:poke_lib/core/providers/favorites_provider.dart';
 import 'package:poke_lib/core/router/poke_preview.dart';
 import 'package:poke_lib/core/theme/poke_colors.dart';
 import 'package:poke_lib/core/utils/string_ext.dart';
+import 'package:poke_lib/core/widgets/poke_favorite_button.dart';
 import 'package:poke_lib/core/widgets/poke_skeleton.dart';
 import 'package:poke_lib/core/widgets/poke_type_badge.dart';
 import 'package:poke_lib/features/poke_detail/screens/providers/poke_detail_provider.dart';
@@ -20,9 +20,6 @@ class PokeCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(pokeDetailProvider(item.id));
     final detail = async.asData?.value;
-    final isFav = ref.watch(
-      favoritesProvider.select((s) => s.contains(item.id)),
-    );
 
     final color = detail == null
         ? Colors.blueGrey
@@ -127,16 +124,11 @@ class PokeCard extends ConsumerWidget {
               ),
             ),
             Positioned(
-              top: 2,
-              right: 0,
-              child: IconButton(
-                visualDensity: VisualDensity.compact,
-                icon: Icon(
-                  isFav ? Icons.favorite : Icons.favorite_border,
-                  color: Colors.white,
-                ),
-                onPressed: () =>
-                    ref.read(favoritesProvider.notifier).toggle(item.id),
+              top: 8,
+              right: 8,
+              child: PokeFavoriteButton(
+                id: item.id,
+                size: 32,
               ),
             ),
           ],
