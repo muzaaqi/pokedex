@@ -14,7 +14,7 @@ class PokeDetailRepository {
       _dio.get('${ApiEndpoints.pokemon}/$id'),
       _dio.get('${ApiEndpoints.pokemonSpecies}/$id'),
     ]);
-    return PokeDetail.fromJson(
+    return PokeDetail.fromApi(
       results[0].data as Map<String, dynamic>,
       results[1].data as Map<String, dynamic>,
     );

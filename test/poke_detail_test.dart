@@ -48,8 +48,8 @@ void main() {
     ],
   };
 
-  test('PokeDetail.fromJson parses all fields correctly', () {
-    final detail = PokeDetail.fromJson(pokemon, species);
+  test('PokeDetail.fromApi parses all fields correctly', () {
+    final detail = PokeDetail.fromApi(pokemon, species);
     expect(detail.id, 1);
     expect(detail.types, ['grass', 'poison']);
     expect(detail.heightM, 0.7);
@@ -59,6 +59,13 @@ void main() {
     expect(detail.description, 'A strange seed was planted.');
     expect(detail.totalStats, 94);
     expect(detail.evolutionChainUrl, endsWith('/evolution-chain/1/'));
+  });
+
+  test('PokeDetail.fromJson and toJson round-trip serialization works', () {
+    final detail = PokeDetail.fromApi(pokemon, species);
+    final json = detail.toJson();
+    final restored = PokeDetail.fromJson(json);
+    expect(restored, equals(detail));
   });
 
   test('parseEvolutionChain handles branching stages', () {

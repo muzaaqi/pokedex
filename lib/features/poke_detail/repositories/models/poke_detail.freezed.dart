@@ -12,6 +12,7 @@ part of 'poke_detail.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
+
 /// @nodoc
 mixin _$PokeStat {
 
@@ -22,6 +23,8 @@ mixin _$PokeStat {
 @pragma('vm:prefer-inline')
 $PokeStatCopyWith<PokeStat> get copyWith => _$PokeStatCopyWithImpl<PokeStat>(this as PokeStat, _$identity);
 
+  /// Serializes this PokeStat to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -30,7 +33,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is PokeStat&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.value, _this.value) || other.value == _this.value));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PokeStat;
@@ -210,11 +213,11 @@ return $default(_that.name,_that.value);case _:
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _PokeStat implements PokeStat {
   const _PokeStat({required this.name, required this.value});
-  
+  factory _PokeStat.fromJson(Map<String, dynamic> json) => _$PokeStatFromJson(json);
 
 @override final  String name;
 @override final  int value;
@@ -225,14 +228,17 @@ class _PokeStat implements PokeStat {
 @pragma('vm:prefer-inline')
 _$PokeStatCopyWith<_PokeStat> get copyWith => __$PokeStatCopyWithImpl<_PokeStat>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$PokeStatToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokeStat&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
     return Object.hash(runtimeType,name,value);
@@ -279,6 +285,7 @@ as int,
 
 }
 
+
 /// @nodoc
 mixin _$PokeEvoMember {
 
@@ -289,6 +296,8 @@ mixin _$PokeEvoMember {
 @pragma('vm:prefer-inline')
 $PokeEvoMemberCopyWith<PokeEvoMember> get copyWith => _$PokeEvoMemberCopyWithImpl<PokeEvoMember>(this as PokeEvoMember, _$identity);
 
+  /// Serializes this PokeEvoMember to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -297,7 +306,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is PokeEvoMember&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PokeEvoMember;
@@ -477,11 +486,11 @@ return $default(_that.id,_that.name);case _:
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _PokeEvoMember implements PokeEvoMember {
   const _PokeEvoMember({required this.id, required this.name});
-  
+  factory _PokeEvoMember.fromJson(Map<String, dynamic> json) => _$PokeEvoMemberFromJson(json);
 
 @override final  int id;
 @override final  String name;
@@ -492,14 +501,17 @@ class _PokeEvoMember implements PokeEvoMember {
 @pragma('vm:prefer-inline')
 _$PokeEvoMemberCopyWith<_PokeEvoMember> get copyWith => __$PokeEvoMemberCopyWithImpl<_PokeEvoMember>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$PokeEvoMemberToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokeEvoMember&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,name);
@@ -546,6 +558,7 @@ as String,
 
 }
 
+
 /// @nodoc
 mixin _$PokeDetail {
 
@@ -556,6 +569,8 @@ mixin _$PokeDetail {
 @pragma('vm:prefer-inline')
 $PokeDetailCopyWith<PokeDetail> get copyWith => _$PokeDetailCopyWithImpl<PokeDetail>(this as PokeDetail, _$identity);
 
+  /// Serializes this PokeDetail to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -564,7 +579,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is PokeDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.types, _this.types)&&(identical(other.heightM, _this.heightM) || other.heightM == _this.heightM)&&(identical(other.weightKg, _this.weightKg) || other.weightKg == _this.weightKg)&&const DeepCollectionEquality().equals(other.abilities, _this.abilities)&&const DeepCollectionEquality().equals(other.stats, _this.stats)&&(identical(other.colorName, _this.colorName) || other.colorName == _this.colorName)&&(identical(other.genus, _this.genus) || other.genus == _this.genus)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.evolutionChainUrl, _this.evolutionChainUrl) || other.evolutionChainUrl == _this.evolutionChainUrl));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PokeDetail;
@@ -753,11 +768,11 @@ return $default(_that.id,_that.name,_that.types,_that.heightM,_that.weightKg,_th
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _PokeDetail extends PokeDetail {
   const _PokeDetail({required this.id, required this.name, required  List<String> types, required this.heightM, required this.weightKg, required  List<String> abilities, required  List<PokeStat> stats, required this.colorName, this.genus, this.description, this.evolutionChainUrl}): _types = types,_abilities = abilities,_stats = stats,super._();
-  
+  factory _PokeDetail.fromJson(Map<String, dynamic> json) => _$PokeDetailFromJson(json);
 
 @override final  int id;
 @override final  String name;
@@ -795,14 +810,17 @@ class _PokeDetail extends PokeDetail {
 @pragma('vm:prefer-inline')
 _$PokeDetailCopyWith<_PokeDetail> get copyWith => __$PokeDetailCopyWithImpl<_PokeDetail>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$PokeDetailToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokeDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.types, _types)&&(identical(other.heightM, heightM) || other.heightM == heightM)&&(identical(other.weightKg, weightKg) || other.weightKg == weightKg)&&const DeepCollectionEquality().equals(other.abilities, _abilities)&&const DeepCollectionEquality().equals(other.stats, _stats)&&(identical(other.colorName, colorName) || other.colorName == colorName)&&(identical(other.genus, genus) || other.genus == genus)&&(identical(other.description, description) || other.description == description)&&(identical(other.evolutionChainUrl, evolutionChainUrl) || other.evolutionChainUrl == evolutionChainUrl));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(_types),heightM,weightKg,const DeepCollectionEquality().hash(_abilities),const DeepCollectionEquality().hash(_stats),colorName,genus,description,evolutionChainUrl);

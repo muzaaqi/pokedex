@@ -12,16 +12,19 @@ part of 'poke_preview.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
+
 /// @nodoc
 mixin _$PokePreview {
 
- String get name; Color get color;
+ String get name;@_ColorConverter() Color get color;
 /// Create a copy of PokePreview
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $PokePreviewCopyWith<PokePreview> get copyWith => _$PokePreviewCopyWithImpl<PokePreview>(this as PokePreview, _$identity);
 
+  /// Serializes this PokePreview to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -30,7 +33,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is PokePreview&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.color, _this.color) || other.color == _this.color));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PokePreview;
@@ -51,7 +54,7 @@ abstract mixin class $PokePreviewCopyWith<$Res>  {
   factory $PokePreviewCopyWith(PokePreview value, $Res Function(PokePreview) _then) = _$PokePreviewCopyWithImpl;
 @useResult
 $Res call({
- String name, Color color
+ String name,@_ColorConverter() Color color
 });
 
 
@@ -157,7 +160,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  Color color)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name, @_ColorConverter()  Color color)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PokePreview() when $default != null:
 return $default(_that.name,_that.color);case _:
@@ -178,7 +181,7 @@ return $default(_that.name,_that.color);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  Color color)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name, @_ColorConverter()  Color color)  $default,) {final _that = this;
 switch (_that) {
 case _PokePreview():
 return $default(_that.name,_that.color);case _:
@@ -198,7 +201,7 @@ return $default(_that.name,_that.color);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  Color color)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name, @_ColorConverter()  Color color)?  $default,) {final _that = this;
 switch (_that) {
 case _PokePreview() when $default != null:
 return $default(_that.name,_that.color);case _:
@@ -210,14 +213,14 @@ return $default(_that.name,_that.color);case _:
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _PokePreview implements PokePreview {
-  const _PokePreview({required this.name, required this.color});
-  
+  const _PokePreview({required this.name, @_ColorConverter() required this.color});
+  factory _PokePreview.fromJson(Map<String, dynamic> json) => _$PokePreviewFromJson(json);
 
 @override final  String name;
-@override final  Color color;
+@override@_ColorConverter() final  Color color;
 
 /// Create a copy of PokePreview
 /// with the given fields replaced by the non-null parameter values.
@@ -225,14 +228,17 @@ class _PokePreview implements PokePreview {
 @pragma('vm:prefer-inline')
 _$PokePreviewCopyWith<_PokePreview> get copyWith => __$PokePreviewCopyWithImpl<_PokePreview>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$PokePreviewToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokePreview&&(identical(other.name, name) || other.name == name)&&(identical(other.color, color) || other.color == color));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
     return Object.hash(runtimeType,name,color);
@@ -251,7 +257,7 @@ abstract mixin class _$PokePreviewCopyWith<$Res> implements $PokePreviewCopyWith
   factory _$PokePreviewCopyWith(_PokePreview value, $Res Function(_PokePreview) _then) = __$PokePreviewCopyWithImpl;
 @override @useResult
 $Res call({
- String name, Color color
+ String name,@_ColorConverter() Color color
 });
 
 

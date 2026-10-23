@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'poke_summary.freezed.dart';
+part 'poke_summary.g.dart';
 
 @freezed
 abstract class PokeSummary with _$PokeSummary {
@@ -14,7 +15,10 @@ abstract class PokeSummary with _$PokeSummary {
     required String colorName,
   }) = _PokeSummary;
 
-  factory PokeSummary.fromJson(
+  factory PokeSummary.fromJson(Map<String, dynamic> json) =>
+      _$PokeSummaryFromJson(json);
+
+  factory PokeSummary.fromApi(
     Map<String, dynamic> pokemon,
     Map<String, dynamic> species,
   ) {

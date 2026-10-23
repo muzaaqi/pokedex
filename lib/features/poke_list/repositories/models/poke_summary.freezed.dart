@@ -12,6 +12,7 @@ part of 'poke_summary.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
+
 /// @nodoc
 mixin _$PokeSummary {
 
@@ -22,6 +23,8 @@ mixin _$PokeSummary {
 @pragma('vm:prefer-inline')
 $PokeSummaryCopyWith<PokeSummary> get copyWith => _$PokeSummaryCopyWithImpl<PokeSummary>(this as PokeSummary, _$identity);
 
+  /// Serializes this PokeSummary to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -30,7 +33,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is PokeSummary&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.types, _this.types)&&(identical(other.heightM, _this.heightM) || other.heightM == _this.heightM)&&(identical(other.weightKg, _this.weightKg) || other.weightKg == _this.weightKg)&&(identical(other.colorName, _this.colorName) || other.colorName == _this.colorName));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PokeSummary;
@@ -213,11 +216,11 @@ return $default(_that.id,_that.types,_that.heightM,_that.weightKg,_that.colorNam
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _PokeSummary extends PokeSummary {
   const _PokeSummary({required this.id, required  List<String> types, required this.heightM, required this.weightKg, required this.colorName}): _types = types,super._();
-  
+  factory _PokeSummary.fromJson(Map<String, dynamic> json) => _$PokeSummaryFromJson(json);
 
 @override final  int id;
  final  List<String> _types;
@@ -237,14 +240,17 @@ class _PokeSummary extends PokeSummary {
 @pragma('vm:prefer-inline')
 _$PokeSummaryCopyWith<_PokeSummary> get copyWith => __$PokeSummaryCopyWithImpl<_PokeSummary>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$PokeSummaryToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _PokeSummary&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.types, _types)&&(identical(other.heightM, heightM) || other.heightM == heightM)&&(identical(other.weightKg, weightKg) || other.weightKg == weightKg)&&(identical(other.colorName, colorName) || other.colorName == colorName));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
     return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_types),heightM,weightKg,colorName);

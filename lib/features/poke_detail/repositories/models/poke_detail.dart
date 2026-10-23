@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:poke_lib/core/utils/string_ext.dart';
 
 part 'poke_detail.freezed.dart';
+part 'poke_detail.g.dart';
 
 @freezed
 abstract class PokeStat with _$PokeStat {
@@ -9,6 +10,9 @@ abstract class PokeStat with _$PokeStat {
     required String name,
     required int value,
   }) = _PokeStat;
+
+  factory PokeStat.fromJson(Map<String, dynamic> json) =>
+      _$PokeStatFromJson(json);
 }
 
 @freezed
@@ -17,6 +21,9 @@ abstract class PokeEvoMember with _$PokeEvoMember {
     required int id,
     required String name,
   }) = _PokeEvoMember;
+
+  factory PokeEvoMember.fromJson(Map<String, dynamic> json) =>
+      _$PokeEvoMemberFromJson(json);
 }
 
 @freezed
@@ -39,7 +46,10 @@ abstract class PokeDetail with _$PokeDetail {
 
   int get totalStats => stats.fold(0, (sum, s) => sum + s.value);
 
-  factory PokeDetail.fromJson(
+  factory PokeDetail.fromJson(Map<String, dynamic> json) =>
+      _$PokeDetailFromJson(json);
+
+  factory PokeDetail.fromApi(
     Map<String, dynamic> pokemon,
     Map<String, dynamic> species,
   ) {
