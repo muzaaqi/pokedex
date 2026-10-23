@@ -2,23 +2,24 @@
 
 A responsive Pokédex mobile application built with Flutter, Riverpod, and PokéAPI v2. Designed with a feature-first architecture, local caching, and interactive gestures.
 
+## Screenshots
+
 <p align="center">
-  <img src=".github/assets/banner.png" alt="Pokédex Banner" width="600" />
+  <img src=".github/assets/list.png" width="22%" alt="Pokemon List" />
+  <img src=".github/assets/search.png" width="22%" alt="Search" />
+  <img src=".github/assets/filter.png" width="22%" alt="Filter by Type" />
+  <img src=".github/assets/favorite.png" width="22%" alt="Favorites" />
+</p>
+
+<p align="center">
+  <img src=".github/assets/detail.png" width="22%" alt="Detail Drawer" />
+  <img src=".github/assets/stats.png" width="22%" alt="Base Stats" />
+  <img src=".github/assets/evolution.png" width="22%" alt="Evolution Chain" />
 </p>
 
 ## Overview
 
 Pokédex provides an encyclopedia interface for exploring Pokémon data. It fetches data dynamically from PokéAPI v2, utilizes local storage caching for low network overhead, and presents information through dynamic color themes matching each Pokémon's primary elemental type.
-
-<p align="center">
-  <img src=".github/assets/screenshot-home.png" width="200" alt="Catalog Screen" />
-  &nbsp;&nbsp;
-  <img src=".github/assets/screenshot-filter.png" width="200" alt="Search and Filters" />
-  &nbsp;&nbsp;
-  <img src=".github/assets/screenshot-detail.png" width="200" alt="Detail Drawer" />
-  &nbsp;&nbsp;
-  <img src=".github/assets/screenshot-stats.png" width="200" alt="Base Stats Tab" />
-</p>
 
 ## Key Features
 
