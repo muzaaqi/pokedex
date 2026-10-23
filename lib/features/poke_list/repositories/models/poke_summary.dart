@@ -1,17 +1,18 @@
-class PokeSummary {
-  const PokeSummary({
-    required this.id,
-    required this.types,
-    required this.heightM,
-    required this.weightKg,
-    required this.colorName,
-  });
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final int id;
-  final List<String> types;
-  final double heightM;
-  final double weightKg;
-  final String colorName;
+part 'poke_summary.freezed.dart';
+
+@freezed
+abstract class PokeSummary with _$PokeSummary {
+  const PokeSummary._();
+
+  const factory PokeSummary({
+    required int id,
+    required List<String> types,
+    required double heightM,
+    required double weightKg,
+    required String colorName,
+  }) = _PokeSummary;
 
   factory PokeSummary.fromJson(
     Map<String, dynamic> pokemon,

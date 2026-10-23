@@ -1,43 +1,41 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:poke_lib/core/utils/string_ext.dart';
 
-class PokeStat {
-  const PokeStat({required this.name, required this.value});
-  final String name;
-  final int value;
+part 'poke_detail.freezed.dart';
+
+@freezed
+abstract class PokeStat with _$PokeStat {
+  const factory PokeStat({
+    required String name,
+    required int value,
+  }) = _PokeStat;
 }
 
-class PokeEvoMember {
-  const PokeEvoMember({required this.id, required this.name});
-  final int id;
-  final String name;
+@freezed
+abstract class PokeEvoMember with _$PokeEvoMember {
+  const factory PokeEvoMember({
+    required int id,
+    required String name,
+  }) = _PokeEvoMember;
 }
 
-class PokeDetail {
-  const PokeDetail({
-    required this.id,
-    required this.name,
-    required this.types,
-    required this.heightM,
-    required this.weightKg,
-    required this.abilities,
-    required this.stats,
-    required this.colorName,
-    required this.genus,
-    required this.description,
-    required this.evolutionChainUrl,
-  });
+@freezed
+abstract class PokeDetail with _$PokeDetail {
+  const PokeDetail._();
 
-  final int id;
-  final String name;
-  final List<String> types;
-  final double heightM;
-  final double weightKg;
-  final List<String> abilities;
-  final List<PokeStat> stats;
-  final String colorName;
-  final String? genus;
-  final String? description;
-  final String? evolutionChainUrl;
+  const factory PokeDetail({
+    required int id,
+    required String name,
+    required List<String> types,
+    required double heightM,
+    required double weightKg,
+    required List<String> abilities,
+    required List<PokeStat> stats,
+    required String colorName,
+    String? genus,
+    String? description,
+    String? evolutionChainUrl,
+  }) = _PokeDetail;
 
   int get totalStats => stats.fold(0, (sum, s) => sum + s.value);
 
