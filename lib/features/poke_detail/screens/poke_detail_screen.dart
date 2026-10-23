@@ -52,7 +52,7 @@ class PokeDetailScreen extends ConsumerWidget {
               padding: const EdgeInsets.only(right: 12),
               child: PokeFavoriteButton(
                 id: id,
-                size: 40,
+                size: 34,
               ),
             ),
           ],

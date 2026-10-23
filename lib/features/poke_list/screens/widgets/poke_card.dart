@@ -126,10 +126,7 @@ class PokeCard extends ConsumerWidget {
             Positioned(
               top: 8,
               right: 8,
-              child: PokeFavoriteButton(
-                id: item.id,
-                size: 32,
-              ),
+              child: PokeFavoriteButton(id: item.id, size: 32),
             ),
           ],
         ),

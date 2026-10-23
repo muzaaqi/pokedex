@@ -7,12 +7,12 @@ class PokeFavoriteButton extends ConsumerWidget {
   const PokeFavoriteButton({
     super.key,
     required this.id,
-    this.size = 36.0,
+    this.size = 28.0,
     this.iconSize,
     this.backgroundColor,
     this.activeColor = const Color(0xFFE53935),
     this.inactiveColor = const Color(0xFF757575),
-    this.elevation = 2.0,
+    this.elevation = 1.0,
   });
 
   final int id;
@@ -29,13 +29,13 @@ class PokeFavoriteButton extends ConsumerWidget {
       favoritesProvider.select((s) => s.contains(id)),
     );
 
-    final effectiveIconSize = iconSize ?? (size * 0.52);
+    final effectiveIconSize = iconSize ?? (size * 0.56);
 
     return Material(
       color: backgroundColor ?? Colors.white,
       shape: const CircleBorder(),
       elevation: elevation,
-      shadowColor: Colors.black26,
+      shadowColor: Colors.black12,
       clipBehavior: Clip.antiAlias,
       child: Tooltip(
         message: isFav ? 'Hapus dari favorit' : 'Tambah ke favorit',
