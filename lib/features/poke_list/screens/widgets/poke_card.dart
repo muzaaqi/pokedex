@@ -71,8 +71,8 @@ class PokeCard extends ConsumerWidget {
                               spacing: 6,
                               runSpacing: 4,
                               children: [
-                                for (final t in detail.types)
-                                  PokeTypeBadge(type: t),
+                                for (final typeName in detail.types)
+                                  PokeTypeBadge(type: typeName),
                               ],
                             ),
                             const SizedBox(height: 6),

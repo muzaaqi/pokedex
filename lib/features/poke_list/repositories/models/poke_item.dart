@@ -15,6 +15,7 @@ abstract class PokeItem with _$PokeItem {
   factory PokeItem.fromJson(Map<String, dynamic> json) =>
       _$PokeItemFromJson(json);
 
-  int get id => int.parse(url.split('/').where((s) => s.isNotEmpty).last);
+  int get id =>
+      int.parse(url.split('/').where((segment) => segment.isNotEmpty).last);
   String get imageUrl => ApiEndpoints.artwork(id);
 }

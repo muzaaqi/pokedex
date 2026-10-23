@@ -49,16 +49,16 @@ void main() {
   };
 
   test('PokeDetail.fromJson membaca semua field', () {
-    final d = PokeDetail.fromJson(pokemon, species);
-    expect(d.id, 1);
-    expect(d.types, ['grass', 'poison']);
-    expect(d.heightM, 0.7);
-    expect(d.weightKg, 6.9);
-    expect(d.colorName, 'green');
-    expect(d.genus, 'Seed Pokémon');
-    expect(d.description, 'A strange seed was planted.');
-    expect(d.totalStats, 94);
-    expect(d.evolutionChainUrl, endsWith('/evolution-chain/1/'));
+    final detail = PokeDetail.fromJson(pokemon, species);
+    expect(detail.id, 1);
+    expect(detail.types, ['grass', 'poison']);
+    expect(detail.heightM, 0.7);
+    expect(detail.weightKg, 6.9);
+    expect(detail.colorName, 'green');
+    expect(detail.genus, 'Seed Pokémon');
+    expect(detail.description, 'A strange seed was planted.');
+    expect(detail.totalStats, 94);
+    expect(detail.evolutionChainUrl, endsWith('/evolution-chain/1/'));
   });
 
   test('parseEvolutionChain membuat tahap bercabang', () {
@@ -89,6 +89,6 @@ void main() {
     final stages = parseEvolutionChain(chain);
     expect(stages.length, 2);
     expect(stages[0].single.id, 133);
-    expect(stages[1].map((m) => m.name), ['vaporeon', 'jolteon']);
+    expect(stages[1].map((member) => member.name), ['vaporeon', 'jolteon']);
   });
 }

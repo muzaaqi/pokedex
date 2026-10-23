@@ -23,7 +23,7 @@ class PokeStatsTab extends StatelessWidget {
       controller: controller,
       padding: const EdgeInsets.all(24),
       children: [
-        for (final s in detail.stats)
+        for (final stat in detail.stats)
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: Row(
@@ -31,14 +31,14 @@ class PokeStatsTab extends StatelessWidget {
                 SizedBox(
                   width: 70,
                   child: Text(
-                    _labels[s.name] ?? s.name,
+                    _labels[stat.name] ?? stat.name,
                     style: TextStyle(color: scheme.onSurfaceVariant),
                   ),
                 ),
                 SizedBox(
                   width: 36,
                   child: Text(
-                    '${s.value}',
+                    '${stat.value}',
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -46,7 +46,7 @@ class PokeStatsTab extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: LinearProgressIndicator(
-                      value: (s.value / 255).clamp(0.0, 1.0),
+                      value: (stat.value / 255).clamp(0.0, 1.0),
                       minHeight: 8,
                       color: scheme.primary,
                       backgroundColor: scheme.primaryContainer,

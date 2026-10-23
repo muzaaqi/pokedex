@@ -49,18 +49,18 @@ class PokeDetail {
       id: pokemon['id'] as int,
       name: pokemon['name'] as String,
       types: (pokemon['types'] as List)
-          .map((t) => t['type']['name'] as String)
+          .map((typeEntry) => typeEntry['type']['name'] as String)
           .toList(),
       heightM: (pokemon['height'] as int) / 10,
       weightKg: (pokemon['weight'] as int) / 10,
       abilities: (pokemon['abilities'] as List)
-          .map((a) => (a['ability']['name'] as String).replaceAll('-', ' '))
+          .map((abilityEntry) => (abilityEntry['ability']['name'] as String).replaceAll('-', ' '))
           .toList(),
       stats: (pokemon['stats'] as List)
           .map(
-            (s) => PokeStat(
-              name: s['stat']['name'] as String,
-              value: s['base_stat'] as int,
+            (statEntry) => PokeStat(
+              name: statEntry['stat']['name'] as String,
+              value: statEntry['base_stat'] as int,
             ),
           )
           .toList(),
@@ -75,8 +75,8 @@ class PokeDetail {
   }
 
   static String? _english(List entries, String key) {
-    for (final e in entries) {
-      if (e['language']['name'] == 'en') return e[key] as String;
+    for (final entry in entries) {
+      if (entry['language']['name'] == 'en') return entry[key] as String;
     }
     return null;
   }
@@ -90,15 +90,15 @@ List<List<PokeEvoMember>> parseEvolutionChain(Map<String, dynamic> json) {
 
   while (level.isNotEmpty) {
     stages.add([
-      for (final n in level)
+      for (final node in level)
         PokeEvoMember(
-          id: (n['species']['url'] as String).lastPathId,
-          name: n['species']['name'] as String,
+          id: (node['species']['url'] as String).lastPathId,
+          name: node['species']['name'] as String,
         ),
     ]);
     level = [
-      for (final n in level)
-        ...(n['evolves_to'] as List).cast<Map<String, dynamic>>(),
+      for (final node in level)
+        ...(node['evolves_to'] as List).cast<Map<String, dynamic>>(),
     ];
   }
   return stages;

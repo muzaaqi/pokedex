@@ -88,8 +88,8 @@ class PokeDetailScreen extends ConsumerWidget {
                                     : Wrap(
                                         spacing: 6,
                                         children: [
-                                          for (final t in data.types)
-                                            PokeTypeBadge(type: t),
+                                          for (final typeName in data.types)
+                                            PokeTypeBadge(type: typeName),
                                         ],
                                       ),
                               ),
@@ -150,19 +150,19 @@ class PokeDetailScreen extends ConsumerWidget {
                         Center(child: CircularProgressIndicator()),
                       ],
                     ),
-                    error: (e, _) => ListView(
+                    error: (error, _) => ListView(
                       controller: scrollController,
                       children: [
                         const _DragHandle(),
                         const SizedBox(height: 60),
                         PokeErrorView(
-                          message: friendlyError(e),
+                          message: friendlyError(error),
                           onRetry: () => ref.invalidate(pokeDetailProvider(id)),
                         ),
                       ],
                     ),
-                    data: (d) => _DetailDrawer(
-                      detail: d,
+                    data: (pokeDetail) => _DetailDrawer(
+                      detail: pokeDetail,
                       id: id,
                       scrollController: scrollController,
                     ),
@@ -294,7 +294,7 @@ class _AboutTab extends StatelessWidget {
         _InfoRow('Weight', '${detail.weightKg} kg'),
         _InfoRow(
           'Abilities',
-          detail.abilities.map((a) => a.prettified).join(', '),
+          detail.abilities.map((ability) => ability.prettified).join(', '),
         ),
       ],
     );

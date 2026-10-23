@@ -20,7 +20,7 @@ class PokeSummary {
     return PokeSummary(
       id: pokemon['id'] as int,
       types: (pokemon['types'] as List)
-          .map((t) => t['type']['name'] as String)
+          .map((typeEntry) => typeEntry['type']['name'] as String)
           .toList(),
       heightM: (pokemon['height'] as int) / 10,
       weightKg: (pokemon['weight'] as int) / 10,

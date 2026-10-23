@@ -34,11 +34,11 @@ class PokeListRepository {
       }
     }
 
-    final res = await _dio.get(
+    final response = await _dio.get(
       ApiEndpoints.pokemon,
       queryParameters: {'limit': limit, 'offset': 0},
     );
-    final results = res.data['results'] as List;
+    final results = response.data['results'] as List;
     await prefs.setString(_cacheKey, jsonEncode(results));
     await prefs.setInt(_cacheTimeKey, DateTime.now().millisecondsSinceEpoch);
     return _parse(results);
@@ -53,9 +53,9 @@ class PokeListRepository {
   /// ID Pokémon dengan tipe tertentu. Tipe tidak ada di endpoint list,
   /// jadi filter tipe memakai endpoint /type/{name}.
   Future<Set<int>> fetchTypeMembers(String type) async {
-    final res = await _dio.get('${ApiEndpoints.type}/$type');
-    return (res.data['pokemon'] as List)
-        .map((e) => (e['pokemon']['url'] as String).lastPathId)
+    final response = await _dio.get('${ApiEndpoints.type}/$type');
+    return (response.data['pokemon'] as List)
+        .map((pokemonEntry) => (pokemonEntry['pokemon']['url'] as String).lastPathId)
         .where((id) => id < 10000)
         .toSet();
   }
@@ -63,8 +63,8 @@ class PokeListRepository {
   // ID di atas 10000 adalah bentuk alternatif (mega, regional, dll.)
   // yang tidak punya species sendiri, jadi dibuang.
   List<PokeItem> _parse(List results) => results
-      .map((e) => PokeItem.fromJson(e as Map<String, dynamic>))
-      .where((p) => p.id < 10000)
+      .map((rawItem) => PokeItem.fromJson(rawItem as Map<String, dynamic>))
+      .where((pokemon) => pokemon.id < 10000)
       .toList();
 }
 

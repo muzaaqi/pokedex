@@ -21,7 +21,7 @@ class PokeEvolutionTab extends ConsumerWidget {
         .watch(pokeEvolutionProvider(id))
         .when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text(friendlyError(e))),
+          error: (error, _) => Center(child: Text(friendlyError(error))),
           data: (stages) {
             if (stages.length == 1 && stages.first.length == 1) {
               return const Center(child: Text('Pokémon ini tidak berevolusi'));
@@ -30,8 +30,8 @@ class PokeEvolutionTab extends ConsumerWidget {
               controller: controller,
               padding: const EdgeInsets.all(24),
               children: [
-                for (var i = 0; i < stages.length; i++) ...[
-                  if (i > 0)
+                for (var stageIndex = 0; stageIndex < stages.length; stageIndex++) ...[
+                  if (stageIndex > 0)
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 8),
                       child: Icon(Icons.arrow_downward),
@@ -41,8 +41,8 @@ class PokeEvolutionTab extends ConsumerWidget {
                     spacing: 12,
                     runSpacing: 12,
                     children: [
-                      for (final m in stages[i])
-                        _EvoTile(member: m, isCurrent: m.id == id),
+                      for (final member in stages[stageIndex])
+                        _EvoTile(member: member, isCurrent: member.id == id),
                     ],
                   ),
                 ],

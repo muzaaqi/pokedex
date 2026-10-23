@@ -26,7 +26,7 @@ class PokeFavoriteButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isFav = ref.watch(
-      favoritesProvider.select((s) => s.contains(id)),
+      favoritesProvider.select((favoriteIds) => favoriteIds.contains(id)),
     );
 
     final effectiveIconSize = iconSize ?? (size * 0.56);

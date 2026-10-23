@@ -7,5 +7,6 @@ extension PokeString on String {
       split(RegExp(r'[-\s]+')).map((w) => w.capitalized).join(' ');
 
   /// ".../pokemon/25/" -> 25
-  int get lastPathId => int.parse(split('/').where((s) => s.isNotEmpty).last);
+  int get lastPathId =>
+      int.parse(split('/').where((segment) => segment.isNotEmpty).last);
 }

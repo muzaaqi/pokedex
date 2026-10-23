@@ -70,8 +70,8 @@ class _PokeListScreenState extends ConsumerState<PokeListScreen> {
             icon: const Icon(Icons.sort),
             tooltip: 'Urutkan',
             initialValue: _sort,
-            onSelected: (v) {
-              setState(() => _sort = v);
+            onSelected: (selectedSort) {
+              setState(() => _sort = selectedSort);
               _jumpTop();
             },
             itemBuilder: (_) => const [
@@ -85,8 +85,8 @@ class _PokeListScreenState extends ConsumerState<PokeListScreen> {
       body: list.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => PokeErrorView(
-          message: friendlyError(e),
+        error: (error, _) => PokeErrorView(
+          message: friendlyError(error),
           onRetry: () => ref.invalidate(pokeListProvider),
         ),
         data: (items) {
@@ -139,12 +139,12 @@ class _PokeListScreenState extends ConsumerState<PokeListScreen> {
               PokeFilterBar(
                 selectedType: _type,
                 favoritesOnly: _favOnly,
-                onTypeChanged: (t) {
-                  setState(() => _type = t);
+                onTypeChanged: (selectedType) {
+                  setState(() => _type = selectedType);
                   _jumpTop();
                 },
-                onFavoritesChanged: (v) {
-                  setState(() => _favOnly = v);
+                onFavoritesChanged: (isFavoritesOnly) {
+                  setState(() => _favOnly = isFavoritesOnly);
                   _jumpTop();
                 },
               ),
@@ -199,8 +199,8 @@ class _PokeListScreenState extends ConsumerState<PokeListScreen> {
                                 },
                               ),
                           ],
-                          onChanged: (v) {
-                            setState(() => _query = v);
+                          onChanged: (searchQuery) {
+                            setState(() => _query = searchQuery);
                             _jumpTop();
                           },
                         ),

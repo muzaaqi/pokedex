@@ -51,13 +51,14 @@ class PokeFilterBar extends StatelessWidget {
               selected: favoritesOnly,
               onSelected: onFavoritesChanged,
             ),
-            for (final t in types)
+            for (final typeName in types)
               Padding(
                 padding: const EdgeInsets.only(left: 8),
                 child: FilterChip(
-                  label: Text(t.capitalized),
-                  selected: selectedType == t,
-                  onSelected: (s) => onTypeChanged(s ? t : null),
+                  label: Text(typeName.capitalized),
+                  selected: selectedType == typeName,
+                  onSelected: (isSelected) =>
+                      onTypeChanged(isSelected ? typeName : null),
                 ),
               ),
           ],

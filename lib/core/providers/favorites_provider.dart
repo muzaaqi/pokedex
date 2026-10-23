@@ -20,7 +20,7 @@ class FavoritesNotifier extends Notifier<Set<int>> {
     if (!next.remove(id)) next.add(id);
     state = next;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_key, next.map((e) => '$e').toList());
+    await prefs.setStringList(_key, next.map((id) => '$id').toList());
   }
 }
 
